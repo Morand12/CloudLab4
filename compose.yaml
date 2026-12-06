@@ -1,0 +1,28 @@
+name: vnc-lab4
+
+services:
+  a:
+    image: nginx:alpine
+    container_name: vnc-a
+    ports:
+      - "127.0.0.1:1234:80"
+    volumes:
+      - ./a:/usr/share/nginx/html:ro
+    networks:
+      - vnc-net
+
+  b:
+    image: nginx:alpine
+    container_name: vnc-b
+    ports:
+      - "127.0.0.1:4321:80"
+    volumes:
+      - ./b:/usr/share/nginx/html:ro
+    networks:
+      - vnc-net
+
+# Сеть уже создали вручную в первой части.
+networks:
+  vnc-net:
+    name: vnc-net
+    external: true
